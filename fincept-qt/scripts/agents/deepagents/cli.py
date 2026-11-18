@@ -387,6 +387,8 @@ def _execute_with_orchestrator(
 ) -> dict[str, Any]:
     """Execute via FinceptOrchestrator (non-tool-calling LLM fallback)."""
     from orchestrator import FinceptOrchestrator
+import utils.transport
+import utils.session
     subagent_names = [s["name"] for s in get_subagents_for_type(agent_type)]
     orch = FinceptOrchestrator(api_key=config.get("llm_api_key"))
     result = orch.execute(task, agent_type, subagent_names)

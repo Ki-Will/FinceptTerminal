@@ -1243,6 +1243,8 @@ def dispatch_action_streaming(
         from finagent_core.agentic.runner import AgenticRunner
         from finagent_core.task_state import get_state_manager
 
+import utils.transport
+import utils.session
         task_id = params.get("task_id")
         answer = params.get("answer", "")
         if not task_id:
